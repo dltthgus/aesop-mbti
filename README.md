@@ -71,7 +71,7 @@ Supabase에는 별칭, 완료 시각, 유형, 축별 합계와 기록 식별자�
 | `js/quiz.js`, `js/result.js`, `js/compare.js` | 검사, 결과, 회차 비교 화면 동작 |
 | `js/references.js` | 참고문헌 화면에 우화 배정 목록 표시 |
 | `js/admin.js`, `js/supabase-config.js` | 관리자 화면 동작과 연결 설정 |
-| `img/fable-hero.webp`, `img/reflection.webp` | 홈 삽화와 상담 질문 삽화 |
+| `img/fable-hero.webp`, `img/fable-portraits-01.webp`–`04.webp` | 홈 그림과 같은 그림체로 제작한 16개 인물 삽화 |
 | `fonts/NanumGothic-Regular.woff2`, `fonts/NanumGothic-ExtraBold.woff2` | 나눔고딕 본문·제목 글꼴 |
 | `fonts/OFL.txt` | 나눔고딕 글꼴 라이선스 |
 | `sql/supabase.sql` | Supabase 결과 저장 스키마와 관리자 접근 정책 |

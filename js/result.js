@@ -24,11 +24,11 @@
   }
 
   // 별칭을 HTML로 해석하지 않도록 textContent를 사용합니다.
-  const [character, story, anchor, description, prompt, icon] = cast[record.type];
+  const [character, story, anchor, description, prompt] = cast[record.type];
   find("result-meta").textContent = [record.alias, record.affiliation, store.displayTestDate(record)].filter(Boolean).join(" · ");
   find("result-type").textContent = record.type;
   find("result-character").textContent = character;
-  find("result-symbol").textContent = icon;
+  find("result-portrait").dataset.type = record.type;
   find("result-story").textContent = `〈${story}〉`;
   find("result-description").textContent = description;
   find("result-reflection").textContent = prompt;

@@ -4,21 +4,22 @@
 
   const { cast, source } = window.FableData;
   const gallery = document.querySelector("#character-gallery");
-  for (const [type, [name, caption, entry, description, , icon, trait]] of Object.entries(cast)) {
+  for (const [type, [name, caption, entry, description, , , trait]] of Object.entries(cast)) {
     const card = document.createElement("article");
     card.className = "character-card";
     const top = document.createElement("div");
     top.className = "character-card-top";
-    const symbol = document.createElement("span");
-    symbol.className = "card-icon yellow";
-    symbol.setAttribute("aria-hidden", "true");
-    symbol.textContent = icon;
+    // 결과 화면과 같은 유형별 삽화를 표시합니다.
+    const portrait = document.createElement("span");
+    portrait.className = "fable-portrait card-portrait";
+    portrait.dataset.type = type;
+    portrait.setAttribute("aria-hidden", "true");
     const title = document.createElement("h2");
     title.textContent = name;
     const badge = document.createElement("span");
     badge.className = "type-pill";
     badge.textContent = type;
-    top.append(symbol, title, badge);
+    top.append(portrait, title, badge);
 
     const subtitle = document.createElement("p");
     subtitle.className = "character-card-subtitle";

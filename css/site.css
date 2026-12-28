@@ -228,7 +228,6 @@ input:is([type="radio"], [type="checkbox"]) { width: 1.18rem; height: 1.18rem; m
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.character-symbol { display: grid; place-items: center; width: clamp(65px, 13vw, 130px); aspect-ratio: 1; border-radius: 50%; background: var(--pink); font-size: clamp(2rem, 6vw, 4.25rem); }
 .result-hero h2 { margin: .4rem 0; font-size: clamp(1.5rem, 3vw, 2.45rem); }
 .result-hero .text-link { display: inline-block; margin-top: .55rem; }
 .type-pill { display: inline-block; vertical-align: .19em; background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: .3em .65em; font-size: .61em; letter-spacing: .035em; white-space: nowrap; }
@@ -236,7 +235,6 @@ input:is([type="radio"], [type="checkbox"]) { width: 1.18rem; height: 1.18rem; m
 .result-grid { display: grid; grid-template-columns: 1.11fr 1fr; gap: 1rem; margin-top: 1rem; }
 .pink-panel { background: var(--pink); }
 .reflection { font-size: 1.15rem; font-weight: 800; margin-block: .65rem; }
-.reflection-art { width: 105px; max-width: 35%; aspect-ratio: 1; object-fit: cover; float: right; margin: 0 0 .5rem .5rem; border-radius: 13px; }
 .score-list, .check-list { display: grid; gap: .85rem; margin-top: 1rem; }
 .score-line { display: grid; grid-template-columns: 1fr auto; gap: .25rem .5rem; }
 .score-line small { color: var(--muted); }
@@ -301,7 +299,39 @@ input:is([type="radio"], [type="checkbox"]) { width: 1.18rem; height: 1.18rem; m
 .character-card { display: grid; grid-template-rows: auto auto 1fr auto; gap: .48rem; padding: 1.05rem; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
 .character-card-top { display: flex; align-items: center; flex-wrap: wrap; gap: .42rem; }
 .character-card-top h2 { font-size: 1.22rem; }
-.character-card-top .card-icon { margin: 0; flex: 0 0 auto; }
 .character-card-top .type-pill { margin-left: auto; font-size: .77rem; background: var(--pale-yellow); }
 .character-card-subtitle { font-size: .89rem; font-weight: 800; }
 .character-card > .text-link { justify-self: start; align-self: end; margin-top: .3rem; font-size: .86rem; }
+
+/* 각 그림 파일에 네 인물을 배치합니다. 같은 유형은 결과와 카드에서 같은 칸을 사용합니다. */
+.fable-portrait {
+  display: block;
+  aspect-ratio: 1;
+  background-color: #fff0cb;
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+  border: 1px solid #e9dab8;
+}
+.result-portrait { width: clamp(112px, 16vw, 176px); border-radius: 16px; }
+.card-portrait { width: 68px; flex: 0 0 auto; border-radius: 11px; }
+.fable-portrait:is([data-type="ISTJ"], [data-type="ISFJ"], [data-type="INFJ"], [data-type="INTJ"]) {
+  background-image: url("../img/fable-portraits-01.webp");
+}
+.fable-portrait:is([data-type="ISTP"], [data-type="ISFP"], [data-type="INFP"], [data-type="INTP"]) {
+  background-image: url("../img/fable-portraits-02.webp");
+}
+.fable-portrait:is([data-type="ESTP"], [data-type="ESFP"], [data-type="ENFP"], [data-type="ENTP"]) {
+  background-image: url("../img/fable-portraits-03.webp");
+}
+.fable-portrait:is([data-type="ESTJ"], [data-type="ESFJ"], [data-type="ENFJ"], [data-type="ENTJ"]) {
+  background-image: url("../img/fable-portraits-04.webp");
+}
+.fable-portrait:is([data-type="ISFJ"], [data-type="ISFP"], [data-type="ESFP"], [data-type="ESFJ"]) {
+  background-position: right top;
+}
+.fable-portrait:is([data-type="INFJ"], [data-type="INFP"], [data-type="ENFP"], [data-type="ENFJ"]) {
+  background-position: left bottom;
+}
+.fable-portrait:is([data-type="INTJ"], [data-type="INTP"], [data-type="ENTP"], [data-type="ENTJ"]) {
+  background-position: right bottom;
+}
