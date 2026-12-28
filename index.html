@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="이솝우화 인물과 함께 진로와 학습에 관한 대화를 시작하는 성향 탐색 도구">
+  <meta name="theme-color" content="#fff9e7">
+  <title>이솝우화로 만나는 나</title>
+  <link rel="stylesheet" href="./css/site.css">
+
+</head>
+<body>
+  <!-- 아래 공통 메뉴의 링크를 바꿀 때에는 다른 페이지의 메뉴도 함께 수정하세요. -->
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">✿</span> 이솝우화로 만나는 나</a>
+      <nav aria-label="주 메뉴">
+        <a href="./index.html" aria-current="page">홈</a>
+        <a href="./sub/quiz.html">성향 검사</a>
+        <a href="./sub/result.html">결과 보기</a>
+        <a href="./sub/compare.html">회차 비교</a>
+        <a href="./sub/references.html">참고문헌</a>
+      </nav>
+      <a class="button small header-action" href="./sub/quiz.html">검사 시작 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+<main id="main" class="container home">
+  <!-- 대표 삽화와 시작 버튼입니다. 삽화를 바꿀 때 이미지 설명도 확인하세요. -->
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> 진로 · 학습 상담</p>
+      <h1 id="home-title">이솝우화로<br>만나는 <em>나</em></h1>
+      <p class="hero-description">스물네 가지 일상 속 선택으로 나의 성향을 살펴보고,<br class="desktop-break"> 나와 닮은 우화 속 인물을 만나 보세요.</p>
+      <div class="actions">
+        <a class="button primary" href="sub/quiz.html">성향 검사 시작 <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="sub/compare.html">회차 비교</a>
+      </div>
+      <p class="hero-meta">24문항 <span aria-hidden="true">·</span> 약 5분 <span aria-hidden="true">·</span> 로그인 없이 이용</p>
+    </div>
+    <figure class="hero-figure">
+      <img src="img/fable-hero.webp" alt="펼쳐진 책 위에서 마주 보는 여우, 거북이와 토끼" width="880" height="660" fetchpriority="high">
+    </figure>
+  </section>
+
+  <!-- 검사 이후의 이동 경로를 카드로 보여 줍니다. -->
+  <section class="path-section" aria-labelledby="path-title">
+    <div class="section-heading">
+      <h2 id="path-title">우화에서 시작하는 대화</h2>
+      <p>문항에 답하고, 결과를 읽고, 달라진 선택을 돌아보세요.</p>
+    </div>
+    <div class="path-grid">
+      <a class="path-card" href="sub/quiz.html">
+        <span class="card-icon yellow" aria-hidden="true">✎</span>
+        <h3>나의 선택 살피기</h3>
+        <p>진로와 학습에 관한 일상 속 상황에서 더 편한 쪽을 고릅니다.</p>
+        <span class="card-link">성향 검사 <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="path-card" href="sub/result.html">
+        <span class="card-icon pink" aria-hidden="true">✿</span>
+        <h3>우화 속 인물 만나기</h3>
+        <p>16명의 인물 중 누구와 닮았는지 확인하고 상담 질문을 읽습니다.</p>
+        <span class="card-link">결과 보기 <span aria-hidden="true">↗</span></span>
+      </a>
+      <a class="path-card" href="sub/compare.html">
+        <span class="card-icon yellow" aria-hidden="true">≋</span>
+        <h3>두 회차 돌아보기</h3>
+        <p>이 브라우저에 저장된 두 회차의 선택 분포를 나란히 봅니다.</p>
+        <span class="card-link">회차 비교 <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </section>
+  <p class="callout">상담에서 대화를 시작하는 간이 검사입니다. 선택의 결과는 그때의 경험과 상황에 따라 달라질 수 있어요.</p>
+</main>
+  <!-- 하단에는 성격 검사 안내와 관리자 화면의 위치를 표시합니다. -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>이솝우화로 만나는 나</strong><p>진로와 학습에 관한 대화를 위한 간이 성향 탐색 도구</p></div>
+      <a href="./sub/admin.html">관리자</a>
+    </div>
+  </footer>
+</body>
+</html>
