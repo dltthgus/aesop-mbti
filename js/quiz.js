@@ -7,6 +7,8 @@
   const start = document.querySelector("#quiz-start");
   const form = document.querySelector("#quiz-questions");
   const alias = document.querySelector("#alias");
+  const affiliation = document.querySelector("#affiliation");
+  const testDate = document.querySelector("#test-date");
   const previous = document.querySelector("#quiz-prev");
   const next = document.querySelector("#quiz-next");
   const legend = document.querySelector("#question-title");
@@ -18,6 +20,12 @@
   const tieChoices = {};
   let flow = [];
   let current = 0;
+  let profile;
+
+  // 날짜 선택에는 브라우저의 현지 날짜를 사용합니다.
+  if (!testDate.value) testDate.value = store.localDate();
+  const clearError = (event) => event.target.setCustomValidity("");
+  [alias, affiliation, testDate].forEach((field) => field.addEventListener("input", clearError));
 
   function showError(message) {
     feedback.textContent = message;
@@ -52,13 +60,17 @@
     showError("");
   }
 
-  alias.addEventListener("input", () => alias.setCustomValidity(""));
   start.addEventListener("submit", (event) => {
     event.preventDefault();
     const name = store.normalize(alias.value);
-    alias.setCustomValidity(name && name.length <= 20 ? "" : "닉네임을 1자에서 20자 사이로 입력해 주세요.");
-    if (!alias.reportValidity()) return;
+    const group = store.normalize(affiliation.value);
+    alias.setCustomValidity(name && name.length <= 20 ? "" : "이름 또는 닉네임을 1자에서 20자 사이로 입력해 주세요.");
+    affiliation.setCustomValidity(group.length <= 60 ? "" : "소속을 60자 이내로 입력해 주세요.");
+    testDate.setCustomValidity(store.validTestDate(testDate.value) ? "" : "검사일을 확인해 주세요.");
+    if (!start.reportValidity()) return;
     alias.value = name;
+    affiliation.value = group;
+    profile = { affiliation: group, testDate: testDate.value };
     flow = questions.map(([, title, first, second], index) => ({ title, index, choices: [first[0], second[0]] }));
     current = 0;
     start.hidden = true;
@@ -106,7 +118,7 @@
         render();
         return;
       }
-      const record = store.create(alias.value, answers, tieChoices);
+      const record = store.create(alias.value, answers, tieChoices, profile);
       store.save(record);
       location.replace(`result.html?id=${encodeURIComponent(record.id)}`);
     } catch {

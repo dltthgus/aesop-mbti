@@ -114,7 +114,8 @@
         const key = store.aliasKey(record.alias);
         const round = (rounds.get(key) ?? 0) + 1;
         rounds.set(key, round);
-        return { record, key, label: `${record.alias} ${round}회차 · ${store.formatDate(record.completedAt)}` };
+        const label = [`${record.alias} ${round}회차`, record.affiliation, store.displayTestDate(record)].filter(Boolean).join(" · ");
+        return { record, key, label };
       }).reverse();
       controls.hidden = entries.length < 2;
       if (entries.length >= 2) {
