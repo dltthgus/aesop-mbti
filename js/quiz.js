@@ -56,7 +56,7 @@
   start.addEventListener("submit", (event) => {
     event.preventDefault();
     const name = store.normalize(alias.value);
-    alias.setCustomValidity(name && name.length <= 20 ? "" : "별칭을 1자에서 20자 사이로 입력해 주세요.");
+    alias.setCustomValidity(name && name.length <= 20 ? "" : "닉네임을 1자에서 20자 사이로 입력해 주세요.");
     if (!alias.reportValidity()) return;
     alias.value = name;
     flow = questions.map(([, title, first, second], index) => ({ title, index, choices: [first[0], second[0]] }));
